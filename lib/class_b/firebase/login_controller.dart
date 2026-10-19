@@ -7,11 +7,11 @@ import '../../../class_a/bottom_nav_example.dart';
 class LoginController extends GetxController {
   final emailController = TextEditingController();
   final passwordController = TextEditingController();
+  final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
 
   final isLoading = false.obs;
   final hidePassword = true.obs;
 
-  final FirebaseAuth _firebaseAuth = FirebaseAuth.instance;
 
   Future<void> login() async {
     final email = emailController.text.trim();
@@ -30,17 +30,16 @@ class LoginController extends GetxController {
     isLoading.value = true;
 
     try {
-      final UserCredential userCredential =
       await _firebaseAuth.signInWithEmailAndPassword(
         email: email,
         password: password,
       );
 
-      if (userCredential.user != null) {
-        Get.off(
+      Get.snackbar("Success", "");
+        Get.to(
               () => BottomNavExample(),
         );
-      }
+
     } on FirebaseAuthException catch (e) {
       String message = 'Login failed';
 
@@ -48,28 +47,22 @@ class LoginController extends GetxController {
         case 'user-not-found':
           message = 'No user found with this email';
           break;
-
         case 'wrong-password':
         case 'invalid-credential':
           message = 'Incorrect email or password';
           break;
-
         case 'invalid-email':
           message = 'Invalid email address';
           break;
-
         case 'user-disabled':
           message = 'This account has been disabled';
           break;
-
         case 'too-many-requests':
           message = 'Too many attempts. Please try again later';
           break;
-
         case 'network-request-failed':
           message = 'Please check your internet connection';
           break;
-
         default:
           message = e.message ?? 'Login failed. Please try again';
       }

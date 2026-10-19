@@ -2,12 +2,14 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:lj/class_a/apply_loan.dart';
-import 'package:lj/class_a/drawer_example.dart';
+import 'package:lj/class_c/drawer.dart';
 import 'package:lj/class_a/utils/custom_button.dart';
 import 'package:lj/class_b/apply_loan/apply_loan_screen.dart';
 import 'package:lj/class_b/splash_screen.dart';
 import 'package:lj/class_b/buttons.dart';
 import 'package:lj/class_d/bottom_nav_task.dart';
+import 'package:lj/class_d/loan/dashboard_screen.dart';
+import 'package:lj/class_d/loan/profile.dart';
 import 'class_a/snackbar_example.dart';
 import 'class_b/bottom_task.dart';
 import 'class_c/firebase/login_screen.dart';
@@ -61,7 +63,7 @@ class MyApp extends StatelessWidget {
       //       seedColor: Colors.deepPurple),
       //   useMaterial3: true,
       // ),
-        home: LoginScreen(),
+        home: DrawerExample(),
       // #1f4b3e
       //#c18f2c
     );
