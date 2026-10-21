@@ -12,23 +12,20 @@ class LoginController extends GetxController {
   final isLoading = false.obs;
   final hidePassword = true.obs;
 
+  final formKey = GlobalKey<FormState>();
 
   Future<void> login() async {
     final email = emailController.text.trim();
     final password = passwordController.text.trim();
-
     if (email.isEmpty) {
       showMessage('Please enter your email');
       return;
     }
-
     if (password.isEmpty) {
       showMessage('Please enter your password');
       return;
     }
-
     isLoading.value = true;
-
     try {
       await _firebaseAuth.signInWithEmailAndPassword(
         email: email,
@@ -75,10 +72,6 @@ class LoginController extends GetxController {
     }
   }
 
-  void togglePasswordVisibility() {
-    hidePassword.value = !hidePassword.value;
-  }
-
   void showMessage(String message) {
     Get.snackbar(
       'Login',
@@ -89,11 +82,4 @@ class LoginController extends GetxController {
     );
   }
 
-  @override
-  void onClose() {
-    emailController.dispose();
-    passwordController.dispose();
-
-    super.onClose();
-  }
 }

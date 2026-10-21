@@ -12,7 +12,7 @@ import 'package:lj/class_d/loan/dashboard_screen.dart';
 import 'package:lj/class_d/loan/profile.dart';
 import 'class_a/snackbar_example.dart';
 import 'class_b/bottom_task.dart';
-import 'class_c/firebase/login_screen.dart';
+import 'class_b/firebase/login_screen.dart';
 import 'class_c/splash_screen.dart';
 import 'class_d/buttons_example.dart';
 import 'class_d/firebase/login_screen.dart';
@@ -63,7 +63,7 @@ class MyApp extends StatelessWidget {
       //       seedColor: Colors.deepPurple),
       //   useMaterial3: true,
       // ),
-        home: DrawerExample(),
+        home: LoginScreen(),
       // #1f4b3e
       //#c18f2c
     );
